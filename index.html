@@ -903,12 +903,131 @@
       padding: 3rem 1rem 1rem;
     }
     #player-modal.open { display: flex; }
+    .player-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      width: 100%;
+      height: 100%;
+      max-width: 1000px;
+    }
     #player-video {
-      max-width: 100%;
+      height: 100%;
       max-height: 100%;
+      max-width: 55%;
       aspect-ratio: 9 / 16;
       background: #000;
       border-radius: 6px;
+      flex-shrink: 1;
+    }
+
+    /* Stats card beside the video */
+    .stats-card {
+      width: 340px;
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--grey-3);
+      border-radius: 8px;
+      padding: 1.4rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,.6);
+      animation: stats-in .35s ease both;
+    }
+    @keyframes stats-in {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .stats-account {
+      font-size: .7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+    }
+    .stats-title {
+      font-size: 1.15rem;
+      margin: .3rem 0 1rem;
+      color: var(--white);
+    }
+    .stats-tabs {
+      display: flex;
+      gap: .4rem;
+      margin-bottom: 1.1rem;
+    }
+    .stats-tab {
+      flex: 1;
+      padding: .5rem .4rem;
+      border: 1px solid var(--grey-3);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--grey-1);
+      font: 600 .8rem var(--font-body);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .stats-tab:hover { border-color: var(--grey-2); }
+    .stats-tab[aria-selected="true"] {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .7rem;
+    }
+    .stat {
+      background: #222;
+      border-radius: 6px;
+      padding: .8rem .9rem;
+    }
+    .stat-value {
+      font-family: var(--font-brand);
+      font-size: 1.9rem;
+      letter-spacing: .5px;
+      line-height: 1;
+      color: var(--white);
+    }
+    .stat-label {
+      margin-top: .3rem;
+      font-size: .7rem;
+      color: var(--grey-2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .stat.highlight .stat-value { color: var(--green); }
+    .stats-empty {
+      padding: 1.4rem 1rem;
+      text-align: center;
+      font-size: .85rem;
+      color: var(--grey-2);
+      background: #222;
+      border-radius: 6px;
+    }
+    .stats-link {
+      display: inline-block;
+      margin-top: .7rem;
+      font-size: .8rem;
+      color: var(--grey-1);
+      text-decoration: underline;
+    }
+    .stats-note {
+      margin-top: 1rem;
+      font-size: .68rem;
+      color: var(--grey-2);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      #player-modal { padding: 3rem .8rem .8rem; overflow-y: auto; align-items: flex-start; }
+      .player-layout { flex-direction: column; height: auto; gap: 1rem; }
+      #player-video { height: 58vh; max-width: 100%; }
+      .stats-card { width: 100%; max-width: 420px; padding: 1.1rem; animation-name: stats-in-up; }
+      @keyframes stats-in-up {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: none; }
+      }
+      .stat-value { font-size: 1.6rem; }
     }
     #player-close {
       position: absolute;
@@ -1226,6 +1345,42 @@
   <h2 class="row-title">Top Content Creations <span>· Creator Highlights</span></h2>
   
   <div class="cards-track">
+    <div class="poster-card">
+      <img src="top-videos/alchemist-ceo.jpg" alt="Interview: CEO of Alchemist Miners" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/alchemist-ceo.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
+    <div class="poster-card">
+      <img src="top-videos/captain-fareh.jpg" alt="Interview: Dato' Captain Fareh Mazputra" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/captain-fareh.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
+    <div class="poster-card">
+      <img src="top-videos/project-manager.jpg" alt="Interview: Project Manager" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/project-manager.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
+    <div class="poster-card">
+      <img src="top-videos/petroleum-executive.jpg" alt="Interview: Petroleum Executive" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/petroleum-executive.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
+    <div class="poster-card">
+      <img src="top-videos/house-officer.jpg" alt="Interview: House Officer" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/house-officer.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
+    <div class="poster-card">
+      <img src="top-videos/content-creators.jpg" alt="Interview: Content Creators" loading="lazy" />
+      <video class="card-video" muted loop playsinline preload="none"><source src="top-videos/content-creators.mp4" type="video/mp4"></video>
+      <span class="poster-platform-badge" style="background:#000000">TikTok</span>
+    </div>
+
     <div class="poster-card">
       <img src="street-interviews/intro-thumbnail.jpeg" alt="Video" />
       <video class="card-video" muted loop playsinline preload="none"><source src="street-interviews/Intro.mp4" type="video/mp4"></video>
@@ -2114,8 +2269,22 @@
   <!-- Full-screen video player -->
   <div id="player-modal" role="dialog" aria-modal="true" aria-label="Video player">
     <button id="player-close" onclick="closePlayer()" aria-label="Close video">&times;</button>
-    <video id="player-video" controls playsinline preload="none"></video>
+    <div class="player-layout">
+      <video id="player-video" controls playsinline preload="none"></video>
+      <aside class="stats-card" id="stats-card" aria-label="Video performance">
+        <div class="stats-account" id="stats-account"></div>
+        <h3 class="stats-title" id="stats-title"></h3>
+        <div class="stats-tabs" role="tablist" aria-label="Choose platform">
+          <button type="button" class="stats-tab" role="tab" data-platform="overall">Overall</button>
+          <button type="button" class="stats-tab" role="tab" data-platform="tiktok">TikTok</button>
+          <button type="button" class="stats-tab" role="tab" data-platform="instagram">Instagram</button>
+        </div>
+        <div id="stats-body" role="tabpanel"></div>
+        <p class="stats-note">Engagement rate = (likes + comments) ÷ views. <span id="stats-updated"></span></p>
+      </aside>
+    </div>
   </div>
+  <script src="video-stats.js"></script>
 
 
   <!-- ============================================================
@@ -2257,10 +2426,77 @@
       document.querySelectorAll('.card-video').forEach(v => v.pause());
       vid.src = src;
       vid.muted = false;
+      renderStats(src);
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       vid.play().catch(() => {});
     }
+
+    /* ---- Stats card (numbers live in video-stats.js) ---- */
+    const STATS = window.VIDEO_STATS || {};
+    const ACCOUNTS = window.STATS_ACCOUNTS || {};
+    let currentStats = null;
+
+    function fmtNum(n) {
+      if (n == null) return '—';
+      if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K';
+      return String(n);
+    }
+
+    // Each platform can hold one post or a list of posts (e.g. the same video on two accounts)
+    const postsFor = (entry, platform) => [].concat(entry[platform] || []).filter(p => p && p.views != null);
+
+    function platformTotals(entry, platform) {
+      const parts = platform === 'overall'
+        ? postsFor(entry, 'tiktok').concat(postsFor(entry, 'instagram'))
+        : postsFor(entry, platform);
+      if (!parts.length) return null;
+      const sum = key => parts.reduce((a, p) => a + (p[key] || 0), 0);
+      return { views: sum('views'), likes: sum('likes'), comments: sum('comments'), posts: parts };
+    }
+
+    function showPlatform(platform) {
+      document.querySelectorAll('.stats-tab').forEach(t =>
+        t.setAttribute('aria-selected', String(t.dataset.platform === platform)));
+      const body = document.getElementById('stats-body');
+      const entry = currentStats;
+      const names = { overall: 'TikTok or Instagram', tiktok: 'TikTok', instagram: 'Instagram' };
+      const t = entry && platformTotals(entry, platform);
+      if (!t) {
+        body.innerHTML = '<div class="stats-empty">' +
+          (platform === 'overall' ? 'Stats for this video are coming soon.' : 'No ' + names[platform] + ' stats for this video yet.') + '</div>';
+        return;
+      }
+      const er = t.views ? ((t.likes || 0) + (t.comments || 0)) / t.views * 100 : null;
+      body.innerHTML =
+        '<div class="stats-grid">' +
+          '<div class="stat"><div class="stat-value">' + fmtNum(t.views) + '</div><div class="stat-label">Views</div></div>' +
+          '<div class="stat"><div class="stat-value">' + fmtNum(t.likes) + '</div><div class="stat-label">Likes</div></div>' +
+          '<div class="stat"><div class="stat-value">' + fmtNum(t.comments) + '</div><div class="stat-label">Comments</div></div>' +
+          '<div class="stat highlight"><div class="stat-value">' + (er == null ? '—' : er.toFixed(1) + '%') + '</div><div class="stat-label">Engagement</div></div>' +
+        '</div>' +
+        (platform !== 'overall'
+          ? t.posts.filter(p => p.url).map(p =>
+              '<a class="stats-link" href="' + p.url + '" target="_blank" rel="noopener">Watch on ' + names[platform] +
+              (p.account ? ' (' + p.account + ')' : '') + ' ↗</a>').join('<br>')
+          : '');
+    }
+
+    function renderStats(src) {
+      currentStats = STATS[src] || null;
+      const acct = currentStats && ACCOUNTS[currentStats.account];
+      document.getElementById('stats-account').textContent = acct ? acct.label : '';
+      document.getElementById('stats-title').textContent = currentStats ? currentStats.title : '';
+      document.getElementById('stats-updated').textContent = window.STATS_UPDATED ? 'Updated ' + window.STATS_UPDATED + '.' : '';
+      // restart the slide-in animation
+      const card = document.getElementById('stats-card');
+      card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+      showPlatform('overall');
+    }
+
+    document.querySelectorAll('.stats-tab').forEach(tab =>
+      tab.addEventListener('click', () => showPlatform(tab.dataset.platform)));
 
     function closePlayer() {
       const modal = document.getElementById('player-modal');
@@ -2273,7 +2509,7 @@
     }
 
     document.getElementById('player-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'player-modal') closePlayer();
+      if (e.target.id === 'player-modal' || e.target.classList.contains('player-layout')) closePlayer();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePlayer();
