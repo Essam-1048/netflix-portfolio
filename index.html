@@ -2476,11 +2476,14 @@
           '<div class="stat"><div class="stat-value">' + fmtNum(t.comments) + '</div><div class="stat-label">Comments</div></div>' +
           '<div class="stat highlight"><div class="stat-value">' + (er == null ? '—' : er.toFixed(1) + '%') + '</div><div class="stat-label">Engagement</div></div>' +
         '</div>' +
-        (platform !== 'overall'
-          ? t.posts.filter(p => p.url).map(p =>
-              '<a class="stats-link" href="' + p.url + '" target="_blank" rel="noopener">Watch on ' + names[platform] +
-              (p.account ? ' (' + p.account + ')' : '') + ' ↗</a>').join('<br>')
-          : '');
+        (function () {
+          // One link per platform: the post with the most views
+          if (platform === 'overall') return '';
+          const best = t.posts.filter(p => p.url).sort((a, b) => b.views - a.views)[0];
+          return best
+            ? '<a class="stats-link" href="' + best.url + '" target="_blank" rel="noopener">Watch on ' + names[platform] + ' ↗</a>'
+            : '';
+        })();
     }
 
     function renderStats(src) {
@@ -2497,6 +2500,22 @@
 
     document.querySelectorAll('.stats-tab').forEach(tab =>
       tab.addEventListener('click', () => showPlatform(tab.dataset.platform)));
+
+    /* ---- Order the video rows from most to least viewed (TikTok + Instagram) ---- */
+    function totalViews(card) {
+      const src = card.querySelector('.card-video source')?.getAttribute('src');
+      const entry = src && STATS[src];
+      const t = entry && platformTotals(entry, 'overall');
+      return t ? t.views : -1; // videos without stats go last
+    }
+    ['socials-row', 'client-row'].forEach(id => {
+      const track = document.querySelector('#' + id + ' .cards-track');
+      if (!track) return;
+      [...track.querySelectorAll(':scope > .poster-card')]
+        .map((card, i) => ({ card, i, views: totalViews(card) }))
+        .sort((a, b) => b.views - a.views || a.i - b.i)
+        .forEach(({ card }) => track.appendChild(card));
+    });
 
     function closePlayer() {
       const modal = document.getElementById('player-modal');
