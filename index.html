@@ -1008,6 +1008,31 @@
 
     footer a:hover { text-decoration: underline; }
 
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--grey-3);
+      color: var(--white);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .social-icons a:hover,
+    .social-icons a:focus-visible {
+      background: var(--red);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .social-icons svg { width: 22px; height: 22px; }
+
 
     /* ============================================================
        RESPONSIVE
@@ -1128,7 +1153,7 @@
 
     <nav>
       <ul class="nav-links">
-        <li><a href="https://essam-1048.github.io/Portfolio.github.io/Essam_DataAnalysis_Resmue_09_02_26.pdf" target="_blank">Resume</a></li>
+        <li><a href="Essam_Suliman_Resume.pdf" target="_blank">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="#projects-row">Projects</a></li>
         <li><a href="#experience-row">Experience</a></li>
@@ -1141,7 +1166,7 @@
     </button>
 
     <nav class="mobile-menu" id="mobile-menu">
-      <a href="https://essam-1048.github.io/Portfolio.github.io/Essam_DataAnalysis_Resmue_09_02_26.pdf" target="_blank" onclick="closeMobileMenu()">Resume</a>
+      <a href="Essam_Suliman_Resume.pdf" target="_blank" onclick="closeMobileMenu()">Resume</a>
       <a href="#contact" onclick="closeMobileMenu()">Contact</a>
       <a href="#projects-row" onclick="closeMobileMenu()">Projects</a>
       <a href="#experience-row" onclick="closeMobileMenu()">Experience</a>
@@ -1998,11 +2023,20 @@
        FOOTER
   ============================================================ -->
   <footer>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/essamsuliman__/" target="_blank" rel="noopener" aria-label="Instagram @essamsuliman__" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@essamsuliman02" target="_blank" rel="noopener" aria-label="TikTok @essamsuliman02" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/essam-suliman" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+      </a>
+    </div>
     <div class="footer-links">
       <a href="mailto:essamsuliman02@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/essam-suliman" target="_blank">LinkedIn</a>
-      <a href="https://essam-1048.github.io/Portfolio.github.io/Essam_DataAnalysis_Resmue_09_02_26.pdf" target="_blank">Resume</a>
-      <a href="https://essam-1048.github.io/Portfolio.github.io/index.html" target="_blank">Old Portfolio</a>
+      <a href="Essam_Suliman_Resume.pdf" target="_blank">Resume</a>
     </div>
     <p>© <span id="footer-year">2026</span> Essam Suliman · Digital Marketing Communicator · Kuala Lumpur, Malaysia</p>
   </footer>
