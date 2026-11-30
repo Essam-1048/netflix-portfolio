@@ -29,7 +29,8 @@ window.VIDEO_STATS = {
   /* ---------- Top videos (your own accounts) ---------- */
   'top-videos/alchemist-ceo.mp4': {
     title: 'CEO & Co-Founder, Alchemist Miners', account: 'own',
-    tiktok:    { url: TT('7675912963093581076'), views: 196000, likes: 4843, comments: 65 }
+    tiktok:    { url: TT('7675912963093581076'), views: 196000, likes: 4843, comments: 65 },
+    instagram: { url: IG('DcP2tQSE028'), views: 11700, likes: 215, comments: 23 }
   },
   'top-videos/captain-fareh.mp4': {
     title: "Dato' Captain Fareh Mazputra, AirAsia", account: 'own',
